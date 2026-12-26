@@ -7,27 +7,45 @@ router = APIRouter()
 
 OPPORTUNITY_TERMS = (
     "developer program",
+    "6g",
+    "builder",
+    "aws builder",
+    "gsoc",
+    "summer of code",
+    "open source program",
     "certification",
     "certified",
     "badge",
+    "voucher",
+    "free exam",
+    "credits",
+    "grant",
     "internship",
     "fellowship",
     "scholarship",
     "student program",
+    "ambassador",
+    "cohort",
+    "waitlist",
+    "beta",
     "applications open",
     "apply now",
+    "register now",
+    "now open",
     "early access",
     "hackathon",
+    "challenge",
 )
 
+# Sort longest-first so multi-word phrases like "aws builder" match before shorter words.
 _OPPORTUNITY_RE = re.compile(
-    r"\b(" + "|".join(re.escape(term) for term in OPPORTUNITY_TERMS) + r")\b",
+    r"\b(" + "|".join(re.escape(term) for term in sorted(OPPORTUNITY_TERMS, key=len, reverse=True)) + r")\b",
     re.IGNORECASE,
 )
 
 
 def _matched_terms(item):
-    text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+    text = f"{item.get('title') or ''} {item.get('summary') or ''} {item.get('content_text') or ''}"
     seen = []
     for match in _OPPORTUNITY_RE.finditer(text):
         term = match.group(1).lower()
