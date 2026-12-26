@@ -28,3 +28,22 @@ def save_listings(items):
 
 def get_listings(params):
     return _call("GET", "listings", params=params).json()
+
+
+def get_sources(params=None):
+    return _call("GET", "sources", params=params or {}).json()
+
+
+def add_source(data):
+    return _call("POST", "sources", json=data,
+                 headers={"Prefer": "return=representation"}).json()
+
+
+def update_source(source_id, data):
+    return _call("PATCH", "sources", params={"id": f"eq.{source_id}"}, json=data,
+                 headers={"Prefer": "return=representation"}).json()
+
+
+def delete_source(source_id):
+    return _call("DELETE", "sources", params={"id": f"eq.{source_id}"},
+                 headers={"Prefer": "return=representation"}).json()
