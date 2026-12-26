@@ -452,10 +452,77 @@ main:focus {
   max-width: 65ch;
 }
 
-.post-match {
-  margin: 0.4rem 0 0;
-  font-size: 0.825rem;
+.match-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0.55rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.match-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.4rem;
+}
+
+.radar-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin-top: 1.25rem;
+}
+
+.radar-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.radar-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.radar-heading-link {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.radar-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.radar-section .post-list {
+  border-top: 0;
+}
+
+.updates-panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.updates-panel[open] .filters-summary::before {
+  content: '▾';
+}
+
+.updates-body {
+  padding: 0 0.85rem 0.25rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
 }
 
 .jobs-toggle {
