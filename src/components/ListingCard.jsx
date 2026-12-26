@@ -39,9 +39,13 @@ export default function ListingCard({ item }) {
       {summary && <p className="post-summary">{summary}</p>}
 
       {matchedTerms.length > 0 && (
-        <p className="post-match">
-          Matched: {matchedTerms.join(', ')}
-        </p>
+        <ul className="match-tags" aria-label="Matched keywords">
+          {matchedTerms.map((term) => (
+            <li key={term} className="match-tag">
+              {term}
+            </li>
+          ))}
+        </ul>
       )}
     </article>
   )
