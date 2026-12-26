@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Feed from './pages/Feed.jsx'
 import Jobs from './pages/Jobs.jsx'
+import Sources from './pages/Sources.jsx'
 import NotConnected from './pages/NotConnected.jsx'
 
 const TABS = {
@@ -10,6 +11,7 @@ const TABS = {
   hackathons: 'Hackathons',
   opportunities: 'Opportunities',
   jobs: 'Jobs',
+  sources: 'Sources',
 }
 
 function getCurrentTab() {
@@ -80,6 +82,8 @@ export default function App() {
           />
         ) : tab === 'jobs' ? (
           <Jobs />
+        ) : tab === 'sources' ? (
+          <Sources />
         ) : (
           <NotConnected label={TABS[tab]} />
         )}
