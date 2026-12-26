@@ -5,6 +5,7 @@ FEEDS = {
     "Microsoft Research": "https://www.microsoft.com/en-us/research/feed/",
     "Google AI": "https://blog.google/innovation-and-ai/technology/ai/rss/",
     "Google Research": "https://research.google/blog/rss/",
+    "Google Developers": "https://developers.googleblog.com/rss/",
     "NVIDIA": "https://developer.nvidia.com/blog/feed/",
     "AWS": "https://aws.amazon.com/blogs/aws/feed/",
     "Meta": "https://engineering.fb.com/feed/",
